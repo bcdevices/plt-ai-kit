@@ -3,7 +3,7 @@ name: pltutil
 description: >-
   Drive pltutil, the Blue Clover Devices PLTcloud command line tool. Install it, validate an API token and project access, upload a release, deploy to a deployment group or a single PLT, wait for a test report, and clear a PLT's direct target. Use when the user wants to run a test plan on a PLT from a terminal or coding agent, or asks about pltutil or its options. For the PLTcloud web console or CI setup use plt-cloud; to write a plan use plt-test-plan-builder.
 metadata:
-  version: "3.1.1"
+  version: "3.1.3"
 ---
 
 # pltutil
@@ -87,6 +87,12 @@ arrives, the last line on stdout is the report summary, so parse that line:
 
 `-report-save-dir` writes the full report to `report-<uuid>.json`. When a test
 fails, read that file and use the `plt-debugging` skill.
+
+Offer the user a link to open the report in the web console:
+`https://<org-host>/projects/${PROJECT_UUID}/reports/<report_uuid>`.
+`<org-host>` is the organization's console host, such as
+`example.pltcloud.com`; nothing pltutil prints names it, so ask the user once
+and reuse it.
 
 A timeout does not mean the test failed. The PLT may be offline, busy, or still
 running. Tell the user, and do not redeploy without asking.

@@ -3,7 +3,7 @@ name: plt-cloud
 description: >-
   Reference for PLTcloud, the Blue Clover Devices cloud backend - web console administration, projects, releases and deployment groups, PLT connectivity, serial number and webhook APIs, webhook signature validation, CI upload, the Hardware CI GitHub App, the Report Connector, the Slack app, and project debug keys for Debug Mode (local SFTP access to a PLT). Use when the user asks about PLTcloud, deploying firmware or test plans to PLTs, test reports, implementing a webhook endpoint, or setting a debug key or putting a PLT in Debug Mode. For commands and hardware info use plt; to write a plan use plt-test-plan-builder; to run the pltutil command line tool use pltutil.
 metadata:
-  version: "3.1.1"
+  version: "3.1.3"
 ---
 
 # PLTcloud
@@ -31,6 +31,16 @@ the `plt` skill's `references/commands/cloud.md`.
 Serial number allocation (monotonic counter or webhook) and the webhook
 endpoint itself are configured in the project's Project Settings on PLTcloud,
 not in the test plan.
+
+## Report links
+
+A test report opens in the web console at
+`https://<org-host>/projects/<project_uuid>/reports/<report_uuid>`.
+
+- `<org-host>` is the organization's console host, such as
+  `example.pltcloud.com`. Ask the user for it once and reuse it.
+- `<project_uuid>` must be the project of the release that produced the
+  report; with any other project the console finds no report.
 
 ## Where to look
 
