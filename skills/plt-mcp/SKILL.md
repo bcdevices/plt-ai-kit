@@ -3,7 +3,7 @@ name: plt-mcp
 description: >-
   Use the PLT MCP server's tools to work with PLTcloud as the signed-in user: list organizations, projects, PLTs, deployment groups and releases, upload a test plan and firmware as a release, deploy it to an allowed test deployment group, and read the test results and history. Use when the pltcloud___ or pltdata___ tools are available and the user wants to run a test plan on a PLT, send firmware or a plan to PLTcloud, or look up PLTs, releases or test results. To run the command line tool instead use pltutil; to write a plan use plt-test-plan-builder; to diagnose a failing step use plt-debugging.
 metadata:
-  version: "3.1.1"
+  version: "3.1.3"
 ---
 
 # PLT MCP server
@@ -160,8 +160,22 @@ Call `pltcloud___get_run_results` with `project_uuid`, the `release_id` as
 - For a `FAIL`, get the failing step from `pltdata___get_test_history` for that
   PLT and use the `plt-debugging` skill. `INCOMPLETE` there means the run never
   finished, which is different from a step failing its check. Failure detail is
-  clipped at 300 characters; the full report is in the web console,
-  https://pltcloud.com/.
+  clipped at 300 characters; the full report is in the web console. Give the
+  user a link to it, as in [Open a report](#open-a-report).
+
+## Open a report
+
+Offer a link to each report you tell the user about:
+`https://<org-host>/projects/<project_uuid>/reports/<report_uuid>`
+
+- `<org-host>` is the organization's console host, such as
+  `example.pltcloud.com`. No tool returns it: ask the user once (it is in the
+  address bar of the console) and reuse it.
+- `<project_uuid>` is the project of the release that ran. With any other
+  project the console finds no report. After a deploy it is the `project_uuid`
+  you passed. `pltdata___get_test_history` names no project: use the release's
+  project from `pltdata___list_deployment_groups`, which is right only for
+  reports from the PLT's current release.
 
 ## Errors
 
