@@ -78,6 +78,8 @@ Build info (/etc/buildinfo) is reported back to the PLT so the agent's DISTRO_VE
 | Product | per-101 running: <distro> ver: <version> |
 | Serial number | The Test Agent's board serial number |
 
+The product string reports the distribution name and version from /etc/buildinfo, so the agentOS version can be read from the host without opening a console session.
+
 **USB network interface**
 
 The Test Agent presents a USB Ethernet (CDC-ECM) function next to the console and the RAMDISK. All three are part of the same USB configuration, so test plans that use the console and RAMDISK keep working unchanged.
@@ -124,6 +126,14 @@ The tools below are part of the agentOS image as of agentOS v2.0.3 and can be ru
 | Storage | parted, dosfstools, squashfs-tools, blkid |
 | Network | atftp, dnsmasq, usbip, openssh |
 | System | lsusb, lshw, vcgencmd, vcmailbox, rpi-eeprom, python3 |
+
+**Apps**
+
+Vendor tools that are not part of the image are added as apps (`agentOS/apps/`). Their commands run with agentExec (`TestPlanReference/command/agentExec/`) like the tools above.
+
+| App | Commands |
+|---|---|
+| STM32CubeProgrammer (`agentOS/apps/stm32cubeprogrammer/`) | STM32_Programmer_CLI |
 
 **Environment**
 

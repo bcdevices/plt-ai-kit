@@ -1,12 +1,12 @@
 # pltutil Usage
 
-Downloads, authentication, worked examples with their output, migration from pltcloud, and all command-line options.
+Downloads, authentication, worked examples with their output, migration from pltcloud, and the upload options.
 
 ## pltutil CLI
 
 Source: `pltutil/`
 
-pltutil is the PLTcloud command line tool. It uploads files as a project release and can trigger deployment and test plan execution on the PLTs in a deployment group, or on a single PLT. Run it from a terminal, a CI pipeline (`pltcloud/continuous-integration/`), or a coding agent.
+pltutil is the PLTcloud command line tool. It uploads files as a project release and can trigger deployment and test plan execution on the PLTs in a deployment group, or on a single PLT. Its subcommands manage releases, assets, deployment groups, PLTs, projects, reports and organizations. Run it from a terminal, a CI pipeline (`pltcloud/continuous-integration/`), or a coding agent.
 
 See the release notes (`releases/pltutil/`) for all changes between versions.
 
@@ -23,37 +23,57 @@ To migrate an existing script or CI pipeline to the current version:
 
 **Download**
 
-The current version is v0.7.7.
+The current version is v0.8.1.
 
 | Package | Platform |
 |---|---|
-| pltutil_0.7.7_amd64.deb (https://download.pltcloud.com/cli/pltutil_0.7.7_amd64.deb) | Debian-based Linux, x86-64 |
-| pltutil_0.7.7_arm64.deb (https://download.pltcloud.com/cli/pltutil_0.7.7_arm64.deb) | Debian-based Linux, ARM64 |
-| pltutil-prod_0.7.7_linux_amd64.zip (https://download.pltcloud.com/cli/pltutil-prod_0.7.7_linux_amd64.zip) | generic Linux, x86-64 |
-| pltutil-prod_0.7.7_linux_arm64.zip (https://download.pltcloud.com/cli/pltutil-prod_0.7.7_linux_arm64.zip) | generic Linux, ARM64 |
-| pltutil-prod_0.7.7_darwin_arm64.zip (https://download.pltcloud.com/cli/pltutil-prod_0.7.7_darwin_arm64.zip) | macOS, ARM64 |
-| pltutil-prod_0.7.7_darwin_amd64.zip (https://download.pltcloud.com/cli/pltutil-prod_0.7.7_darwin_amd64.zip) | macOS, x86-64 |
-| pltutil-prod_0.7.7_windows_amd64.zip (https://download.pltcloud.com/cli/pltutil-prod_0.7.7_windows_amd64.zip) | Microsoft Windows, x86-64 |
+| pltutil_0.8.1_amd64.deb (https://download.pltcloud.com/cli/pltutil_0.8.1_amd64.deb) | Debian-based Linux, x86-64 |
+| pltutil_0.8.1_arm64.deb (https://download.pltcloud.com/cli/pltutil_0.8.1_arm64.deb) | Debian-based Linux, ARM64 |
+| pltutil-prod_0.8.1_linux_amd64.zip (https://download.pltcloud.com/cli/pltutil-prod_0.8.1_linux_amd64.zip) | generic Linux, x86-64 |
+| pltutil-prod_0.8.1_linux_arm64.zip (https://download.pltcloud.com/cli/pltutil-prod_0.8.1_linux_arm64.zip) | generic Linux, ARM64 |
+| pltutil-prod_0.8.1_darwin_arm64.zip (https://download.pltcloud.com/cli/pltutil-prod_0.8.1_darwin_arm64.zip) | macOS, ARM64 |
+| pltutil-prod_0.8.1_darwin_amd64.zip (https://download.pltcloud.com/cli/pltutil-prod_0.8.1_darwin_amd64.zip) | macOS, x86-64 |
+| pltutil-prod_0.8.1_windows_amd64.zip (https://download.pltcloud.com/cli/pltutil-prod_0.8.1_windows_amd64.zip) | Microsoft Windows, x86-64 |
 
 Packages connect to the production PLTcloud environment. To install one:
 
 Debian-based Linux (.deb):
 
 ```console
-$ sudo apt install ./pltutil_0.7.7_amd64.deb
+$ sudo apt install ./pltutil_0.8.1_amd64.deb
 ```
 
 Other platforms (.zip): unzip the package and run the pltutil program inside it (pltutil.exe on Windows). For example, on Linux:
 
 ```console
-$ unzip pltutil-prod_0.7.7_linux_amd64.zip
+$ unzip pltutil-prod_0.8.1_linux_amd64.zip
 ```
 
 **Authentication**
 
 Select API Tokens from the drop-down menu under the user menu in PLTcloud, then select Add Release Token and copy the token.
 
-pltutil reads the token from the PLTCLOUD_API_TOKEN environment variable. The -t option also accepts a token, but the environment variable keeps it out of your shell history and process list.
+pltutil looks for the token in this order:
+
+1. The -t option.
+2. The PLTCLOUD_API_TOKEN environment variable.
+3. A token file for the API host.
+
+Prefer the environment variable or the token file: -t exposes the token in your shell history and process list.
+
+**Token file**
+
+The token file holds the token on a single line. It is stored per host, in the user config directory:
+
+| OS | Path |
+|---|---|
+| Linux | ~/.config/pltutil/token-<host>.txt |
+| macOS | ~/Library/Application Support/pltutil/token-<host>.txt |
+| Windows | %AppData%\pltutil\token-<host>.txt |
+
+<host> is the API host, with : replaced by _, such as pltcloud.com. On Linux and macOS, restrict the file with chmod 600. pltutil refuses to read a token file that is group- or world-readable.
+
+**Validate the token**
 
 To check that the token is valid and grants access to a project, without uploading anything:
 
@@ -172,11 +192,11 @@ With a deployment group, the first report from any PLT counts. With -pltserial a
 
 > **IMPORTANT:** -wait-report exits with code 0 whenever it receives a report, including a failing one. To act on the test result in a script, read pass_fail from the output. A timeout exits with code 1, and an interrupt exits with code 130.
 
-**Use with coding agents**
-
-The -jsonp option prints log lines and the -wait-report summary as JSON objects, for use by coding agents and other tools. The PLT AI Kit (`ai-kit/`) includes a pltutil skill, and Chat to Chip Firmware Flashing (`chattochip/`) shows the full workflow.
+Not bundled; see Use with coding agents (`pltutil/#use-with-coding-agents`), Subcommands (`pltutil/#subcommands`).
 
 **Command-line options**
+
+These are the upload options, used when no subcommand is given, or with release upload.
 
 | Option | Description |
 |---|---|
@@ -190,6 +210,7 @@ The -jsonp option prints log lines and the -wait-report summary as JSON objects,
 | -p <UUID> | Project UUID. |
 | -pltmodel <MODEL> | Target PLT model. Used with -pltserial. |
 | -pltserial <SERIAL> | Target PLT serial number. Used with -pltmodel. |
+| -reboot | Auto-deploy restarts the whole PLT. Without it, only the test controller is restarted. Requires -a. |
 | -repeat | Repeat runs on deployment. |
 | -report-policy <FILE> | Report policy file (JSON or YAML). |
 | -report-save-dir <DIR> | Save the test report as JSON in this directory. Requires -wait-report. |

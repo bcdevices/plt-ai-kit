@@ -3,7 +3,7 @@ name: pltutil
 description: >-
   Drive pltutil, the Blue Clover Devices PLTcloud command line tool. Install it, validate an API token and project access, upload a release, deploy to a deployment group or a single PLT, wait for a test report, and clear a PLT's direct target. Use when the user wants to run a test plan on a PLT from a terminal or coding agent, or asks about pltutil or its options. For the PLTcloud web console or CI setup use plt-cloud; to write a plan use plt-test-plan-builder.
 metadata:
-  version: "3.1.3"
+  version: "3.3.0"
 ---
 
 # pltutil
@@ -40,6 +40,12 @@ automatically.
   attached to them. With a deployment group, that means every PLT in the group.
 - `-clear-plt` makes a PLT fall back to its deployment group release, which can
   downgrade it. The command does not ask for confirmation.
+- These subcommands change what PLTs run, and also do not ask for
+  confirmation: `group assign-release`, `group assign-plt`, `plt assign-group`,
+  `plt clear-target`, and `plt job -op reboot`.
+- Destructive subcommands, such as `remove`, `delete`, `archive` and
+  `plt job -op reset|update`, refuse to run without a terminal unless `--yes`
+  is given. Only pass `--yes` after the user confirms that exact action.
 
 ## Common tasks
 
@@ -95,7 +101,9 @@ Offer the user a link to open the report in the web console:
 and reuse it.
 
 A timeout does not mean the test failed. The PLT may be offline, busy, or still
-running. Tell the user, and do not redeploy without asking.
+running. Tell the user, and do not redeploy without asking. To check later
+without redeploying, list reports with `report recent`, then fetch one with
+`report get` (see Subcommands).
 
 ## Option rules
 
@@ -109,11 +117,35 @@ running. Tell the user, and do not redeploy without asking.
 - Quote file patterns, such as `-f "dist/*"`, so the tool expands them instead
   of the shell.
 
+## Subcommands
+
+Since v0.7.9, a first word naming a subcommand manages PLTcloud resources
+instead of uploading. Run `pltutil SUBCOMMAND -h` for its options, and read
+`references/subcommands.md` before using one: it has each subcommand's
+options, the `-p`/`-o` and confirmation rules, and example output.
+
+| Subcommand | Use it to |
+|---|---|
+| `api-version`, `whoami` | Check the server API version; list your organizations, roles and projects |
+| `release` | Create a release from existing assets; list, get, archive or restore releases |
+| `asset` | Upload, register, list, link, archive or restore project files |
+| `group` | List, create, rename or delete deployment groups; assign a release or a PLT |
+| `plt` | List PLTs and their errors and reports; queue reboot, reset or update jobs; rename, remove, activate, move or clear a PLT's target |
+| `project` | Show, create, update or delete projects |
+| `report` | Get a report, list recent ones, search, list test plan titles, or summarize yield |
+| `debug-key` | Manage the project's debug keys |
+| `serial-settings`, `webhook` | Configure serial number assignment and the serial number webhook |
+| `org`, `upgrade-request` | Create organizations; manage users, teams, usage and role requests |
+| `system-constraints` | List the system constraints a project can use |
+
+Add `-jsonp` for JSON output. Exit code 0 means success, 1 an error.
+
 ## Where to look
 
 | Need | Read |
 |---|---|
-| Downloads, worked examples with output, every option, `pltcloud` migration | `references/usage.md` |
+| Downloads, worked examples with output, upload options, `pltcloud` migration | `references/usage.md` |
+| Subcommand options, common behavior, and example output | `references/subcommands.md` |
 | Changes per version, or an option an installed version rejects | `references/release-notes.md` |
 | Setting up a CI pipeline, Hardware CI | the `plt-cloud` skill's `references/ci.md` |
 | Finding project UUIDs | the `plt-cloud` skill's `references/projects.md` |
