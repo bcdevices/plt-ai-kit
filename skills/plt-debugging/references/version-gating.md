@@ -19,11 +19,14 @@ failure is not a known, fixed issue.
 | canCfg | New | pltOS 2.0 | `TestPlanReference/command/canCfg/` |
 | resume | New | pltOS 1.10.10 | `TestPlanReference/command/resume/` |
 | scpi | New | pltOS 2.0 | `TestPlanReference/command/scpi/` |
+| scpi connect - Connect to SCPI instrument (scpi - SCPI Interaction) | New | pltOS 2.4.19, pltOS 3.1.1 | `TestPlanReference/command/scpi/` |
 | store | New | pltOS 2.3.27 | `TestPlanReference/command/store/` |
 | uartBreak | New | pltOS 2.3.21 | `TestPlanReference/command/uartBreak/` |
+| usb detect | New | pltOS 2.3.28 | `TestPlanReference/command/usb_detect/` |
 | value | New | pltOS 2.0.30 | `TestPlanReference/command/value/` |
 | wait | New | pltOS 1.10.3 | `TestPlanReference/command/wait/` |
 | Conditional Execution (Test Plan YAML definition) | New | pltOS 2.2 | `TestPlanReference/yaml/` |
+| Apps | New | agentOS 2.1 | `agentOS/apps/` |
 | flashr-flash - Program a target through Flashr | New | agentOS 1.6.2 | `agentOS/flashr-flash/` |
 | flashr-update - Update Flashr firmware | New | agentOS 2.0.2 | `agentOS/flashr-update/` |
 | USB network interface (agentOS) | New | agentOS 2.0.2 | `agentOS/` |

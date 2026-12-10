@@ -106,7 +106,7 @@ blinky:~$ version
 
 **YAML test plan**
 
-Program the RP2350B with bento_blinky.hex, available from the v1.0.3 firmware release (https://github.com/bcdevices/bento-zephyr-fw/releases/tag/v1.0.3). Add bento_blinky.hex to the PLTcloud project alongside the test plan.
+Program the RP2350B with bento_blinky.hex, available from the v1.0.4 firmware release (https://github.com/bcdevices/bento-zephyr-fw/releases/tag/v1.0.4). Add bento_blinky.hex to the PLTcloud project alongside the test plan.
 
 ```yaml
 title: "Bento Flashing Demo"
@@ -170,7 +170,7 @@ suite:
 
 **YAML test plan**
 
-Program the RP2350B with bento_blinky.hex, available from the v1.0.3 firmware release (https://github.com/bcdevices/bento-zephyr-fw/releases/tag/v1.0.3). Add bento_blinky.hex to the PLTcloud project alongside the test plan.
+Program the RP2350B with bento_blinky.hex, available from the v1.0.4 firmware release (https://github.com/bcdevices/bento-zephyr-fw/releases/tag/v1.0.4). Add bento_blinky.hex to the PLTcloud project alongside the test plan.
 
 ```yaml
 title: "Bento Flashing Demo"
